@@ -20,6 +20,12 @@ from app.services.warning import WarningService
 from app.services.vehicle import VehicleService
 from app.services.meeting import MeetingService
 from app.services.marker import MarkerService
+from app.services.handover import (
+    HandoverReceiptService,
+    PatrolCheckinService,
+    PatrolSegmentService,
+    HandoverMessageService,
+)
 
 SERVICES: dict[str, BaseModuleService] = {
     "patrol_route": PatrolRouteService(),
@@ -40,6 +46,16 @@ SERVICES: dict[str, BaseModuleService] = {
     "vehicle": VehicleService(),
     "meeting": MeetingService(),
     "marker": MarkerService(),
+    # 巡护交接回执链路：主 key 与常见别名共用同一领域服务
+    "handover_receipt": HandoverReceiptService(),
+    "handover": HandoverReceiptService(),
+    "patrol_handover": HandoverReceiptService(),
+    "handover_receipts": HandoverReceiptService(),
+    "receipt": HandoverReceiptService(),
+    "patrol_receipt": HandoverReceiptService(),
+    "patrol_checkin": PatrolCheckinService(),
+    "patrol_segment": PatrolSegmentService(),
+    "handover_message": HandoverMessageService(),
 }
 
 

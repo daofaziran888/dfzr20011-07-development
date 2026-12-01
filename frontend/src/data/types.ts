@@ -19,6 +19,8 @@ export type ModuleMeta = {
   actionTargets: Record<string, string>
   hold?: { action: string; source: string; match_field: string; source_status: string; message: string } | null
   metrics: string[]
+  /** 第三个统计卡按该终态计数；缺省时取 statuses 最后一个或「已确认」 */
+  doneStatus?: string
 }
 
 export type PageResult = {

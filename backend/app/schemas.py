@@ -29,3 +29,5 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 动作附带的业务字段（如临时改派的新班次/接班人、界桩签到的签到人）
+    values: dict[str, Any] = Field(default_factory=dict)

@@ -1,9 +1,18 @@
-"""种子数据：每个模块 3-5 条真实业务数据，覆盖巡护、采样、事件、整改全链路。"""
+"""种子数据：每个模块 3-5 条真实业务数据，覆盖巡护、采样、事件、整改全链路。
+
+巡护交接回执相关的四个模块（handover_receipt / patrol_checkin /
+patrol_segment / handover_message）初始为空，由交接领域服务与场景引导写入。
+"""
 from __future__ import annotations
 
 from typing import Any
 
 SEED_ROWS: dict[str, list[dict[str, Any]]] = {
+    # 巡护交接链路新增模块：空表占位，保证 store 事务可持久化
+    "handover_receipt": [],
+    "patrol_checkin": [],
+    "patrol_segment": [],
+    "handover_message": [],
     "patrol_route": [
         {
             "id": 1, "status": "已确认", "pending": False, "abnormal": False,

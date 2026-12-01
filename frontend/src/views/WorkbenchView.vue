@@ -128,7 +128,8 @@ const stats = computed(() => [
   { label: meta.metrics[1], value: rows.value.filter((row) => row.status === meta.statuses[1]).length },
   {
     label: meta.metrics[2],
-    value: rows.value.filter((row) => row.status === (meta.statuses.includes('已确认') ? '已确认' : meta.statuses[meta.statuses.length - 1])).length,
+    value: rows.value.filter((row) => row.status === (meta.doneStatus
+      ?? (meta.statuses.includes('已确认') ? '已确认' : meta.statuses[meta.statuses.length - 1]))).length,
   },
 ])
 const statusSummary = computed(() =>

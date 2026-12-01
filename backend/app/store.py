@@ -53,12 +53,18 @@ class Store:
             token = self.active.set((db, module, records))
             try:
                 yield db
-                db.execute(
-                    "UPDATE modules SET records=? WHERE name=?",
-                    (json.dumps(records, ensure_ascii=False), module),
-                )
+                self.save_module(db, module, records)
             finally:
                 self.active.reset(token)
+
+    @staticmethod
+    def save_module(db, module: str, records: list[dict[str, Any]]) -> None:
+        """在给定连接上整表写回模块记录；新模块名也能落库（UPSERT）。"""
+        db.execute(
+            "INSERT INTO modules (name, records) VALUES (?, ?) "
+            "ON CONFLICT(name) DO UPDATE SET records = excluded.records",
+            (module, json.dumps(records, ensure_ascii=False)),
+        )
 
     def _active_db(self):
         """获取当前事务的 db 连接，若无事务则自动创建。"""

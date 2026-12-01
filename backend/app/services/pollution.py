@@ -18,8 +18,14 @@ class PollutionService(BaseModuleService):
     ACTION_RULES = {"上报事件": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}
     NEGATIVE_ACTIONS = ["撤回记录"]
 
-    def _run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
-        entry, message = super()._run_action(entry_id, action)
+    def _run_action(
+        self,
+        entry_id: int,
+        action: str,
+        values: dict[str, Any] | None = None,
+        remark: str | None = None,
+    ) -> tuple[dict[str, Any] | None, str]:
+        entry, message = super()._run_action(entry_id, action, values=values, remark=remark)
         if entry and action == "上报事件":
             # 跨模块数据流：上报污染事件时自动生成整改督办单
             rectify = store.create_rectify_from_pollution(entry_id)
